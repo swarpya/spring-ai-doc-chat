@@ -1,4 +1,4 @@
-package com.myproject.spring_ai_doc_chat.service; // Your package name
+package com.myproject.spring_ai_doc_chat.service;
 
 import com.myproject.spring_ai_doc_chat.model.FileUpload;
 import com.myproject.spring_ai_doc_chat.repository.FileUploadRepository;
@@ -21,11 +21,16 @@ public class IngestionService {
 
     private static final Logger log = LoggerFactory.getLogger(IngestionService.class);
 
-    @Autowired
-    private FileUploadRepository fileUploadRepository;
+    // --- 1. DECLARE FINAL FIELDS ---
+    private final FileUploadRepository fileUploadRepository;
+    private final VectorStore vectorStore;
 
+    // --- 2. USE CONSTRUCTOR INJECTION ---
     @Autowired
-    private VectorStore vectorStore;
+    public IngestionService(FileUploadRepository fileUploadRepository, VectorStore vectorStore) {
+        this.fileUploadRepository = fileUploadRepository;
+        this.vectorStore = vectorStore;
+    }
 
     public UUID ingestFile(MultipartFile file) {
         String originalFilename = file.getOriginalFilename();
